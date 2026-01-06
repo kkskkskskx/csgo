@@ -1,0 +1,515 @@
+<head>
+    <title>HvH REVOLUTION CS:GO | Сервери</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero-content {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .section {
+            margin: 50px 0;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            color: var(--main);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+        }
+        
+        .servers-list {
+            margin: 40px 0;
+        }
+        
+        .server-card {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            transition: all 0.3s;
+            animation: fadeIn 0.6s ease;
+            position: relative;
+            overflow: visible;
+        }
+        
+        .server-card:hover {
+            transform: translateX(10px);
+            border-color: var(--main);
+            box-shadow: 0 15px 30px rgba(0, 255, 136, 0.15);
+        }
+        
+        .server-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .server-name {
+            font-size: 28px;
+            color: var(--main);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .server-name i {
+            font-size: 32px;
+        }
+        
+        .server-tags {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .server-tag {
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        
+        .tag-vip {
+            background: linear-gradient(90deg, #ffd700, #ffed4e);
+            color: black;
+        }
+        
+        .tag-free {
+            background: var(--main);
+            color: black;
+        }
+        
+        .tag-sale {
+            background: var(--red);
+            color: white;
+        }
+        
+        .tag-new {
+            background: var(--purple);
+            color: white;
+        }
+        
+        .map-badge {
+            background: rgba(5, 5, 10, 0.95);
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            border: 2px solid var(--main);
+            backdrop-filter: blur(10px);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            display: inline-block;
+            margin-left: auto;
+            order: 3;
+        }
+        
+        .server-ip {
+            background: var(--darker);
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 20px;
+            color: var(--main);
+            border: 2px solid rgba(0, 255, 136, 0.2);
+            margin: 20px 0;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .server-ip:hover {
+            background: rgba(0, 255, 136, 0.1);
+            transform: scale(1.02);
+        }
+        
+        .server-desc {
+            color: var(--text);
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-size: 16px;
+            clear: both;
+        }
+        
+        .server-info {
+            display: flex;
+            gap: 40px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .info-item {
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .info-value {
+            font-size: 32px;
+            color: var(--main);
+            font-weight: 800;
+            display: block;
+        }
+        
+        .info-label {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+        
+        .discord-link {
+            color: #7289da;
+            text-decoration: none;
+            font-weight: 700;
+            margin-left: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .discord-link:hover {
+            text-decoration: underline;
+        }
+        
+        .connection-guide {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 50px 0;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+        }
+        
+        .guide-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .guide-step {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 255, 136, 0.05);
+            border-radius: 10px;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--main);
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0 auto 20px;
+        }
+        
+        .step-title {
+            color: var(--main);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .warning-box {
+            background: rgba(255, 34, 85, 0.1);
+            border: 1px solid var(--red);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+        
+        .warning-box h4 {
+            color: var(--red);
+            margin-bottom: 15px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .stat-card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+        }
+        
+        .stat-icon {
+            font-size: 40px;
+            color: var(--main);
+            margin-bottom: 15px;
+        }
+        
+        .server-card-alt {
+            padding-top: 70px;
+        }
+        
+        .map-badge-alt {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(5, 5, 10, 0.95);
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            border: 2px solid var(--main);
+            backdrop-filter: blur(10px);
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-crosshairs logo-icon"></i>
+                    <span class="logo-text">HvH REVOLUTION</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="hvh.html">ХВХ</a></li>
+                        <li><a href="cheats.html">Чити</a></li>
+                        <li><a href="servers.html" class="active">Сервери</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="page-title">ХВХ СЕРВЕРИ 2025</h1>
+                <p class="page-subtitle">Найкращі приватні сервери для HvH дуелей. Тільки для обраних гравців.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-server stat-icon"></i>
+                    <div class="info-value">15</div>
+                    <div class="info-label">Активних серверів</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <div class="info-value">850+</div>
+                    <div class="info-label">Гравців онлайн</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bolt stat-icon"></i>
+                    <div class="info-value">128</div>
+                    <div class="info-label">Максимальний тікрейт</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-shield-alt stat-icon"></i>
+                    <div class="info-value">99.9%</div>
+                    <div class="info-label">Аптайм серверів</div>
+                </div>
+            </div>
+
+            <div class="servers-list">
+                <!-- СЕРВЕР 1 -->
+                <div class="server-card">
+                    <div class="server-header">
+                        <div class="server-name">
+                            <i class="fas fa-crown"></i> [SharkProject.ru] 1x1 ARENA HVH
+                        </div>
+                        <div class="server-tags">
+							<div class="server-tag tag-vip">Arena</div>
+                            <div class="server-tag tag-free">FREE</div>
+                        </div>
+                        <div class="map-badge">ARENA</div>
+                    </div>
+                    <div class="server-ip" onclick="copyToClipboard(this)">
+                        connect 46.174.52.69:27015
+                    </div>
+                    <div class="server-desc">
+                        Топовий сервер для професійних HvH дуелей. Тільки Scout. 
+                        Без анті-чіт, кастомні плагіни, щоденні турніри.
+                    </div>
+                    <div class="server-info">
+                        <div class="info-item">
+                            <span class="info-value">12/32</span>
+                            <span class="info-label">Гравців онлайн</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">128</span>
+                            <span class="info-label">Тікрейт</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">RU</span>
+                            <span class="info-label">Регіон</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">★ 5.0</span>
+                            <span class="info-label">Рейтинг</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="server-card">
+                    <div class="server-header">
+                        <div class="server-name">
+                            <i class="fas fa-bolt"></i> [RU] PUZO HVH | ONLY SCOUT | MIRAGE | discord.gg/puzohvh
+                        </div>
+                        <div class="server-tags">
+                            <div class="server-tag tag-free">FREE</div>
+                            <div class="server-tag tag-new">NEW</div>
+                        </div>
+                        <div class="map-badge">MIRAGE</div>
+                    </div>
+                    <div class="server-ip" onclick="copyToClipboard(this)">
+                        connect 37.230.162.58:1488
+                    </div>
+                    <div class="server-desc">
+                        Сервер для екстремального rage режиму. Усі експлойти дозволені, включаючи крашери та лаг-світчі. 
+                        Ідеально для тестування максимальних можливостей читів. Тільки для досвідчених гравців.
+                    </div>
+                    <div class="server-info">
+                        <div class="info-item">
+                            <span class="info-value">14/32</span>
+                            <span class="info-label">Гравців онлайн</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">128</span>
+                            <span class="info-label">Тікрейт</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">RU</span>
+                            <span class="info-label">Регіон</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">★ 4.8</span>
+                            <span class="info-label">Рейтинг</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="server-card">
+                    <div class="server-header">
+                        <div class="server-name">
+                            <i class="fas fa-flask"></i> [hvhserver.xyz] roll fix
+                        </div>
+                        <div class="server-tags">
+                            <div class="server-tag tag-free">FREE</div>
+                        </div>
+                        <div class="map-badge">MIRAGE</div>
+                    </div>
+                    <div class="server-ip" onclick="copyToClipboard(this)">
+                        connect 62.122.214.55:27015
+                    </div>
+                    <div class="server-desc">
+                        Сервер для екстремального rage режиму. Усі експлойти дозволені, включаючи крашери та лаг-світчі. 
+                        Ідеально для тестування максимальних можливостей читів. Тільки для досвідчених гравців.
+                    </div>
+                    <div class="server-info">
+                        <div class="info-item">
+                            <span class="info-value">8/32</span>
+                            <span class="info-label">Гравців онлайн</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">128</span>
+                            <span class="info-label">Тікрейт</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">RU</span>
+                            <span class="info-label">Регіон</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">★ 4.9</span>
+                            <span class="info-label">Рейтинг</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="connection-guide">
+                <h2 class="section-title">ЯК ПІДКЛЮЧИТИСЯ ДО СЕРВЕРІВ</h2>
+                
+                <div class="guide-steps">
+                    <div class="guide-step">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Відкрийте консоль</div>
+                        <p>В CS:GO/CS2 натисніть клавішу <strong>~</strong> (тильда) для відкриття консолі</p>
+                    </div>
+                    
+                    <div class="guide-step">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Введіть команду</div>
+                        <p>Скопіюйте IP адресу сервера та введіть: <code>connect IP:PORT</code></p>
+                    </div>
+                    
+                    <div class="guide-step">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Натисніть Enter</div>
+                        <p>Зачекайте підключення. Час підключення: 5-15 секунд</p>
+                    </div>
+                    
+                    <div class="guide-step">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Насолоджуйтесь грою</div>
+                        <p>Використовуйте чити та беріть участь у HvH дуелях</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4><i class="fas fa-exclamation-triangle"></i> ВАЖЛИВЕ ПОПЕРЕДЖЕННЯ</h4>
+                <p>1. <strong>Ці сервери НЕ є офіційними серверами Valve</strong></p>
+                <p>2. <strong>Використання читів на цих серверах дозволено правилами адміністрації</strong></p>
+                <p>3. <strong>Не використовуйте ці IP адреси для DDoS атак чи інших незаконних дій</strong></p>
+                <p>4. <strong>Адміністрація серверів не несе відповідальності за ваші акаунти</strong></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 HvH Revolution CS:GO. Усі матеріали представлені в ознайомлювальних цілях.</p>
+            <p>Counter-Strike є торговою маркою Valve Corporation. Читинг порушує користувацьку угоду.</p>
+        </div>
+    </footer>
+
+    <script>
+        function copyToClipboard(element) {
+            const text = element.textContent.trim();
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = element.textContent;
+                element.textContent = 'Скопійовано!';
+                element.style.background = 'var(--main)';
+                element.style.color = '#000';
+                
+                setTimeout(() => {
+                    element.textContent = originalText;
+                    element.style.background = '';
+                    element.style.color = '';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

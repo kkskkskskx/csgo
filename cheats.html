@@ -1,0 +1,656 @@
+<html>
+<head>
+    <title>HvH REVOLUTION CS:GO | Чити</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero-content {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .section {
+            margin: 50px 0;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            color: var(--main);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 255, 136, 0.3);
+        }
+        
+        .cheats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .cheat-card {
+            background: var(--card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            transition: all 0.3s;
+            animation: fadeIn 0.6s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cheat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--main);
+            box-shadow: 0 15px 30px rgba(0, 255, 136, 0.2);
+        }
+        
+        .cheat-header {
+            background: linear-gradient(90deg, rgba(5, 5, 10, 0.9), rgba(17, 17, 31, 0.9));
+            padding: 20px;
+            border-bottom: 2px solid var(--main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cheat-name {
+            font-size: 26px;
+            color: var(--main);
+            font-weight: 800;
+        }
+        
+        .cheat-status {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .status-invite {
+            background: var(--purple);
+            color: white;
+        }
+        
+        .status-private {
+            background: var(--red);
+            color: white;
+        }
+        
+        .status-semi {
+            background: var(--yellow);
+            color: black;
+        }
+        
+        .cheat-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cheat-content {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .cheat-features {
+            flex: 1;
+        }
+        
+        .cheat-logo-container {
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 255, 136, 0.05);
+            border-radius: 12px;
+            border: 2px solid rgba(0, 255, 136, 0.2);
+            padding: 15px;
+        }
+        
+        .cheat-logo {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        
+        .cheat-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: var(--text);
+            font-size: 14px;
+        }
+        
+        .cheat-feature i {
+            color: var(--main);
+            font-size: 14px;
+            min-width: 20px;
+        }
+        
+        .cheat-price {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 15px;
+            text-align: center;
+            margin-top: auto;
+            border-radius: 10px;
+            border: 2px solid var(--main);
+            font-size: 24px;
+            color: var(--main);
+            font-weight: 800;
+        }
+        
+        .comparison-section {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 50px 0;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+        
+        .comparison-table th {
+            background: rgba(0, 255, 136, 0.15);
+            color: var(--main);
+            padding: 20px;
+            text-align: left;
+            font-size: 16px;
+            border-bottom: 2px solid var(--main);
+        }
+        
+        .comparison-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+            color: var(--text);
+        }
+        
+        .comparison-table tr:hover {
+            background: rgba(0, 255, 136, 0.05);
+        }
+        
+        .yes {
+            color: var(--main);
+            font-weight: 700;
+        }
+        
+        .no {
+            color: var(--red);
+        }
+        
+        .warning-box {
+            background: rgba(255, 34, 85, 0.1);
+            border: 1px solid var(--red);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+        
+        .warning-box h4 {
+            color: var(--red);
+            margin-bottom: 15px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .recommendation {
+            background: rgba(0, 255, 136, 0.1);
+            border-left: 4px solid var(--main);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .recommendation h4 {
+            color: var(--main);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        /* Нові стилі для розділів на одній сторінці */
+        .content-section {
+            margin: 60px 0;
+        }
+        
+        .section-subtitle {
+            font-size: 24px;
+            color: var(--main);
+            margin: 30px 0 20px 0;
+            padding-left: 15px;
+            border-left: 4px solid var(--main);
+        }
+        
+        /* Стилі для розділу з зображеннями меню */
+        .menu-showcase {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .menu-item {
+            background: rgba(0, 255, 136, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--main);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.15);
+        }
+        
+        .menu-img-container {
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+            background: var(--darker);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .menu-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        
+        .menu-info {
+            padding: 20px;
+        }
+        
+        .menu-name {
+            color: var(--main);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .menu-desc {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .cheat-comparison-img {
+            width: 100%;
+            max-width: 900px;
+            margin: 30px auto;
+            display: block;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 255, 136, 0.2);
+        }
+        
+        /* Стилі для логотипів у заголовках карток */
+        .cheat-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .cheat-small-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid rgba(0, 255, 136, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-crosshairs logo-icon"></i>
+                    <span class="logo-text">HvH REVOLUTION</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="hvh.html">ХВХ</a></li>
+                        <li><a href="cheats.html" class="active">Чити</a></li>
+                        <li><a href="servers.html">Сервери</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- ЗАГОЛОВОК -->
+            <div class="hero-content">
+                <h1 class="page-title">ЧИТИ В 2025</h1>
+                <p class="page-subtitle">Порівняння всіх популярних читів для HvH. Функції, ціни, безпека та рекомендації</p>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">ОГЛЯД ЧИТІВ</h2>
+                
+                <div class="cheats-grid">
+                    <div class="cheat-card">
+                        <div class="cheat-header">
+                            <div class="cheat-title-wrapper">
+                                <img src="images/fatality-logo.png" alt="Лого Fatality" class="cheat-small-logo">
+                                <div class="cheat-name">FATALITY</div>
+                            </div>
+                            <div class="cheat-status status-invite">INVITE ONLY</div>
+                        </div>
+                        <div class="cheat-body">
+                            <div class="cheat-content">
+                                <div class="cheat-features">
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Квантовий резольвер</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> AI Prediction System</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Zero Detection Rate</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Custom Animations</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Advanced Lua API</div>
+                                </div>
+                            </div>
+                            <div class="cheat-price">$60/місяць</div>
+                        </div>
+                    </div>
+                    
+                    <div class="cheat-card">
+                        <div class="cheat-header">
+                            <div class="cheat-title-wrapper">
+                                <img src="images/gamesense-logo.png" alt="Лого Gamesense" class="cheat-small-logo">
+                                <div class="cheat-name">GAMESENSE</div>
+                            </div>
+                            <div class="cheat-status status-private">PRIVATE</div>
+                        </div>
+                        <div class="cheat-body">
+                            <div class="cheat-content">
+                                <div class="cheat-features">
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Легендарний анти-аім</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Smart Resolver</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> FaceIT Safe</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Extensive Lua Base</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Skin Changer</div>
+                                </div>
+                            </div>
+                            <div class="cheat-price">$45/місяць</div>
+                        </div>
+                    </div>
+                    
+                    <div class="cheat-card">
+                        <div class="cheat-header">
+                            <div class="cheat-title-wrapper">
+                                <img src="images/aimware-logo.png" alt="Лого Aimware" class="cheat-small-logo">
+                                <div class="cheat-name">AIMWARE</div>
+                            </div>
+                            <div class="cheat-status status-semi">SEMI-PRIVATE</div>
+                        </div>
+                        <div class="cheat-body">
+                            <div class="cheat-content">
+                                <div class="cheat-features">
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Perfect Aimbot</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Visuals Customizer</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> MM & FaceIT</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Lua Scripting</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Rage & Legit modes</div>
+                                </div>
+                            </div>
+                            <div class="cheat-price">$25/місяць</div>
+                        </div>
+                    </div>
+                    
+                    <div class="cheat-card">
+                        <div class="cheat-header">
+                            <div class="cheat-title-wrapper">
+                                <img src="images/onetap-logo.png" alt="Лого Onetap" class="cheat-small-logo">
+                                <div class="cheat-name">ONETAP</div>
+                            </div>
+                            <div class="cheat-status status-semi">SEMI-PRIVATE</div>
+                        </div>
+                        <div class="cheat-body">
+                            <div class="cheat-content">
+                                <div class="cheat-features">
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Classic Resolver</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> HvH Optimized</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Lua Scripts Library</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Anti-Exploit</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Rage Bot</div>
+                                </div>
+                            </div>
+                            <div class="cheat-price">$20/місяць</div>
+                        </div>
+                    </div>
+                    
+                    <div class="cheat-card">
+                        <div class="cheat-header">
+                            <div class="cheat-title-wrapper">
+                                <img src="images/neverlose-logo.png" alt="Лого Neverlose" class="cheat-small-logo">
+                                <div class="cheat-name">NEVERLOSE</div>
+                            </div>
+                            <div class="cheat-status status-private">PRIVATE</div>
+                        </div>
+                        <div class="cheat-body">
+                            <div class="cheat-content">
+                                <div class="cheat-features">
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Unique Resolver</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> 128 Tick AA</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Inventory Changer</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> Visual Scripts</div>
+                                    <div class="cheat-feature"><i class="fas fa-check"></i> FaceIT/ESEA Safe</div>
+                                </div>
+                            </div>
+                            <div class="cheat-price">$30/місяць</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">ІНТЕРФЕЙСИ ТА МЕНЮ</h2>
+                
+                <div class="menu-showcase">
+                    <div class="menu-grid">
+                        <div class="menu-item">
+                            <div class="menu-img-container">
+                                <img src="images/fatality-menu.png" alt="Меню Fatality" class="menu-img">
+                            </div>
+                            <div class="menu-info">
+                                <div class="menu-name">FATALITY MENU</div>
+                                <div class="menu-desc">Сучасний інтерфейс з AI системами, квантовим резольвером</div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-img-container">
+                                <img src="images/gamesense-menu.png" alt="Меню Gamesense" class="menu-img">
+                            </div>
+                            <div class="menu-info">
+                                <div class="menu-name">GAMESENSE MENU</div>
+                                <div class="menu-desc">Легендарний інтерфейс з Smart Resolver та Lua Base</div>
+                            </div>
+                        </div>
+                        
+                        <div class="menu-item">
+                            <div class="menu-img-container">
+                                <img src="images/neverlose-menu.png" alt="Меню Neverlose" class="menu-img">
+                            </div>
+                            <div class="menu-info">
+                                <div class="menu-name">NEVERLOSE MENU</div>
+                                <div class="menu-desc">Унікальний дизайн з 128 Tick AA та Visual Scripts</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tip" style="margin-top: 30px;">
+                    <h4><i class="fas fa-eye"></i> ЗОВНІШНІЙ ВИГЛЯД ІНТЕРФЕЙСІВ</h4>
+                    <p>Кожен чит має унікальний інтерфейс. Fatality відрізняється сучасним дизайном, Gamesense — класичним, Neverlose — унікальними візуальними скриптами.</p>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">ПОВНЕ ПОРІВНЯННЯ ЧИТІВ</h2>
+                
+                <div class="comparison-section">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Функція</th>
+                                <th>Fatality</th>
+                                <th>Gamesense</th>
+                                <th>Aimware</th>
+                                <th>Onetap</th>
+                                <th>Neverlose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Double Tap</strong></td>
+                                <td class="yes">AI-enhanced</td>
+                                <td class="yes">Advanced</td>
+                                <td class="yes">Standard</td>
+                                <td class="yes">Standard</td>
+                                <td class="yes">Optimized</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fake Lag</strong></td>
+                                <td class="yes">Adaptive</td>
+                                <td class="yes">Smart</td>
+                                <td class="yes">Basic</td>
+                                <td class="yes">Advanced</td>
+                                <td class="yes">128 tick</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Resolver</strong></td>
+                                <td class="yes">Quantum</td>
+                                <td class="yes">Legendary</td>
+                                <td class="no">Basic</td>
+                                <td class="yes">Classic</td>
+                                <td class="yes">Unique</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Anti-Aim</strong></td>
+                                <td class="yes">AI-based</td>
+                                <td class="yes">Smart AA</td>
+                                <td class="yes">Standard</td>
+                                <td class="yes">Advanced</td>
+                                <td class="yes">128 tick AA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lua API</strong></td>
+                                <td class="yes">Full access</td>
+                                <td class="yes">Extensive</td>
+                                <td class="yes">Limited</td>
+                                <td class="yes">Full access</td>
+                                <td class="yes">Advanced</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FaceIT Safe</strong></td>
+                                <td class="yes">100%</td>
+                                <td class="yes">100%</td>
+                                <td class="no">80%</td>
+                                <td class="no">70%</td>
+                                <td class="yes">100%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ціна</strong></td>
+                                <td>$60/міс</td>
+                                <td>$45/міс</td>
+                                <td>$25/міс</td>
+                                <td>$20/міс</td>
+                                <td>$30/міс</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">РЕКОМЕНДАЦІЇ ЩОДО ВИБОРУ</h2>
+                
+                <h3 class="section-subtitle"><i class="fas fa-user-graduate"></i> ДЛЯ ПОЧАТКІВЦІВ</h3>
+                <div class="recommendation">
+                    <p><strong>Рекомендуємо: Aimware або Onetap</strong></p>
+                    <p>Причини: доступна ціна, зрозумілий інтерфейс, хороша документація, велика спільнота для допомоги. Ідеально для вивчення основ HvH.</p>
+                </div>
+                
+                <h3 class="section-subtitle"><i class="fas fa-user-tie"></i> ДЛЯ ДОСВІДЧЕНИХ ГРАВЦІВ</h3>
+                <div class="recommendation">
+                    <p><strong>Рекомендуємо: Neverlose</strong></p>
+                    <p>Причини: найкращий баланс ціна/якість, унікальний резольвер, 128 тік оптимізація, активні оновлення.</p>
+                </div>
+                
+                <h3 class="section-subtitle"><i class="fas fa-crown"></i> ДЛЯ ПРОФЕСІОНАЛІВ</h3>
+                <div class="recommendation">
+                    <p><strong>Рекомендуємо: Fatality або Gamesense</strong></p>
+                    <p>Причини: максимальна ефективність, AI системи, нульовий детект, пріоритетна підтримка, доступ до бета-функцій.</p>
+                </div>
+                
+                <div class="warning-box">
+                    <h4><i class="fas fa-exclamation-circle"></i> ВАЖЛИВІ ФАКТОРИ ПРИ ВИБОРІ</h4>
+                    <p>1. <strong>Бюджет</strong> — не переплачуйте за функції, які не будете використовувати.</p>
+                    <p>2. <strong>Рівень гри</strong> — початківцям не потрібні просунуті AI системи.</p>
+                    <p>3. <strong>Тип гри</strong> — для HvH серверів потрібні одні функції, для легіту — інші.</p>
+                    <p>4. <strong>Підтримка</strong> — перевірте наявність активної спільноти та техпідтримки.</p>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2 class="section-title">БЕЗПЕКА ТА ОНОВЛЕННЯ</h2>
+                
+                <div class="warning-box">
+                    <h4><i class="fas fa-shield-alt"></i> ЗАХОДИ БЕЗПЕКИ</h4>
+                    <p>1. <strong>Використовуйте лише на HvH серверах</strong> — в офіційних матчах вас забанять.</p>
+                    <p>2. <strong>Не діліться акаунтами</strong> — кожен чит прив'язується до заліза.</p>
+                    <p>3. <strong>Перевіряйте джерело</strong> — завантажуйте чити лише з офіційних сайтів.</p>
+                    <p>4. <strong>Використовуйте окремий акаунт</strong> — не ризикуйте своїм основним Steam акаунтом.</p>
+                    <p>5. <strong>Вимкайте чит при запуску офіційних сервісів</strong> — FaceIT AC, ESEA AC тощо.</p>
+                </div>
+                
+                <h3 class="section-subtitle"><i class="fas fa-clock"></i> ІСТОРІЯ ОНОВЛЕНЬ</h3>
+                <div class="recommendation">
+                    <p><strong>Fatality:</strong> Оновлення кожні 2-3 дні, швидкі фікси багів.</p>
+                    <p><strong>Gamesense:</strong> Крупні оновлення раз на 1-2 тижні, стабільна робота.</p>
+                    <p><strong>Aimware:</strong> Оновлення раз на тиждень, хороший зворотний зв'язок.</p>
+                    <p><strong>Onetap:</strong> Часті дрібні оновлення, активна розробка.</p>
+                    <p><strong>Neverlose:</strong> Оновлення кожні 3-4 дні, оптимізація під нові патчі.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4><i class="fas fa-exclamation-triangle"></i> ЮРИДИЧНЕ ПОПЕРЕДЖЕННЯ</h4>
+                <p>Усі представлені чити порушують користувацьку угоду Valve. Використання в комерційних цілях або поширення читів може спричинити юридичну відповідальність.</p>
+                <p>Інформація надана виключно в ознайомлювальних цілях. Адміністрація сайту не несе відповідальності за ваші дії.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 HvH Revolution CS:GO. Усі матеріали представлені в ознайомлювальних цілях.</p>
+            <p>Counter-Strike є торговою маркою Valve Corporation. Читинг порушує користувацьку угоду.</p>
+        </div>
+    </footer>
+</body>
+</html>

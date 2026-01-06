@@ -1,0 +1,211 @@
+<html>
+<head>
+    <title>HvH REVOLUTION CS:GO | Головна</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+        }
+        
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 25px;
+        }
+        
+        .hero .highlight {
+            background: linear-gradient(90deg, var(--main), var(--second));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        
+        .features {
+            padding: 60px 0 80px;
+        }
+        
+        .feature-card {
+            height: 100%;
+        }
+        
+        .feature-card i {
+            font-size: 40px;
+            color: var(--main);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            color: var(--main);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            color: var(--main);
+            font-weight: 800;
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 16px;
+        }
+        
+        .cta-section {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 60px;
+            text-align: center;
+            margin: 80px 0;
+            border: 1px solid var(--main);
+        }
+        
+        .cta-section h2 {
+            font-size: 36px;
+            color: var(--main);
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .stats {
+                gap: 30px;
+            }
+            
+            .stat-number {
+                font-size: 32px;
+            }
+            
+            .cta-section {
+                padding: 40px 20px;
+            }
+            
+            .cta-section h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-crosshairs logo-icon"></i>
+                    <span class="logo-text">HvH REVOLUTION CS:GO</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html" class="active">Головна</a></li>
+                        <li><a href="hvh.html">ХВХ</a></li>
+                        <li><a href="cheats.html">Чити</a></li>
+                        <li><a href="servers.html">Сервери</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>ЛАСКАВО ПРОСИМО ДО <span class="highlight">HVH REVOLUTION CS:GO</span></h1>
+                <p>Повне керівництво з екстремального читингу в Counter-Strike Global Offensive. Системи анти-аіму, резолвери, Lua скриптинг та приватні сервери.</p>
+                <a href="hvh.html" class="btn">Що таке ХВХ?</a>
+            </section>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">5000+</span>
+                    <span class="stat-label">Гравців у спільноті</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">ХВХ серверів</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Lua скриптів</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Підтримка</span>
+                </div>
+            </div>
+
+            <section class="features">
+                <div class="grid">
+                    <div class="card feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>СИСТЕМИ АНТИ-АІМУ</h3>
+                        <p>Найскладніші алгоритми для спотворення кутів огляду вашої моделі. Режими Jitter, Spin, Sideways, Down та Freestanding. Повний розбір механік та налаштування під ваш стиль гри.</p>
+                    </div>
+                    
+                    <div class="card feature-card">
+                        <i class="fas fa-crosshairs"></i>
+                        <h3>РОЗУМНІ РЕЗОЛВЕРИ</h3>
+                        <p>Просунуті системи визначення реального положення противника. Аналіз десинхронізації, передбачення рухів та автоматична корекція аім-бота для 100% потраплянь у голову.</p>
+                    </div>
+                    
+                    <div class="card feature-card">
+                        <i class="fas fa-code"></i>
+                        <h3>LUA СКРИПТИНГ</h3>
+                        <p>Повна кастомізація через Lua. Створення власних меню, візуальних ефектів, анімацій, автоматизація дій та інтеграція з інвентарем. Відкритий API для розробників.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <h2>ГОТОВІ СТАТИ КРАЩИМИ У HVH?</h2>
+                <p style="color: var(--gray); margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Приєднуйся до найбільшої україномовної спільноти HvH гравців. Навчання, скрипти, приватні сервери та підтримка.
+                </p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a href="hvh.html" class="btn">ПОЧАТИ НАВЧАННЯ</a>
+                    <a href="servers.html" class="btn" style="background: var(--purple);">ПРИЄДНАТИСЯ ДО СЕРВЕРІВ</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 HvH Revolution CS:GO. Усі матеріали представлені в ознайомлювальних цілях.</p>
+            <p>Counter-Strike є торговою маркою Valve Corporation. Читинг порушує користувальницьку угоду.</p>
+        </div>
+    </footer>
+</body>
+</html>
